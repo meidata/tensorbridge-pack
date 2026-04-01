@@ -1,0 +1,21 @@
+{
+  "name": "tensorbridge",
+  "version": "1.0.0",
+  "description": "PyTorch state dict converter — HGI challenge pack",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:mission-1": "vitest run tests/mission-1.test.ts",
+    "test:mission-2": "vitest run tests/mission-2.test.ts",
+    "test:mission-3": "vitest run tests/mission-3.test.ts",
+    "test:mission-4": "vitest run tests/mission-4.test.ts",
+    "test:mission-5": "vitest run tests/mission-5.test.ts",
+    "test:mission-6": "vitest run tests/mission-6.test.ts",
+    "convert": "tsx src/cli.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0",
+    "tsx": "^4.19.0"
+  }
+}

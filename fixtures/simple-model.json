@@ -1,0 +1,7 @@
+{
+  "encoder.layer.0.Linear.weight": { "shape": [768, 768], "dtype": "float32" },
+  "encoder.layer.0.Linear.bias": { "shape": [768], "dtype": "float32" },
+  "encoder.layer.1.Linear.weight": { "shape": [3072, 768], "dtype": "float32" },
+  "encoder.layer.1.Linear.bias": { "shape": [3072], "dtype": "float32" },
+  "Embedding.weight": { "shape": [30522, 768], "dtype": "float32" }
+}

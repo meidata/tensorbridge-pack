@@ -1,0 +1,102 @@
+pack:
+  id: tensorbridge-v1
+  name: TensorBridge State Dict Converter
+  context: >
+    TensorBridge helps ML teams deploy PyTorch models to production inference engines.
+    The core product converts PyTorch checkpoint files (.pt) to an optimized format (.tb).
+    The converter reads the "state dict" — a mapping of layer names to tensor metadata —
+    and remaps keys, validates shapes, and writes the output.
+    A customer (Acme ML) reported that converted models produce garbage output on
+    attention layers. Your job: fix the bug, extend the converter, and ship a reliable v2.
+  description: Fix and extend a PyTorch model checkpoint converter
+  tech_stack: [typescript, node]
+  role_level: mid
+  version: "1.0.0"
+  license: MIT
+
+hooks:
+  after_file_change:
+    - command: "cd /home/user/project && npx vitest run --reporter=verbose 2>&1 | tail -40"
+      timeout_ms: 15000
+      label: "tests"
+
+missions:
+  - id: 0
+    title: Orientation
+    brief: >
+      Welcome to TensorBridge! Take a few minutes to explore the codebase.
+      Read the README, look at the source files, and check out the test fixtures.
+      Ask GLaDOS anything about how the converter works.
+    test_file: null
+    points: 0
+    time_target_minutes: null
+    skills_tested: [debugging]
+
+  - id: 1
+    title: Fix the Broken Test
+    brief: >
+      CI is red. One test in mission-1.test.ts is failing because convertKey()
+      has a bug in the layer name regex. The pattern for Linear layers is wrong.
+      Find and fix the bug.
+    test_file: tests/mission-1.test.ts
+    points: 100
+    time_target_minutes: 5
+    skills_tested: [debugging, typescript]
+    hint: Check how dots are handled in the regex pattern
+
+  - id: 2
+    title: Add LayerNorm Mapping
+    brief: >
+      Support LayerNorm layers. PyTorch uses layernorm.weight and layernorm.bias,
+      our format uses ln.gamma and ln.beta. Add the mapping to convertKey() and
+      make the tests pass.
+    test_file: tests/mission-2.test.ts
+    points: 150
+    time_target_minutes: 8
+    skills_tested: [typescript, refactoring]
+
+  - id: 3
+    title: Shape Validation
+    brief: >
+      Implement validateShapes() in src/validate-shapes.ts. Two tensors are
+      compatible if they have the same total number of elements (product of
+      dimensions). Return an array of validation errors for incompatible pairs.
+    test_file: tests/mission-3.test.ts
+    points: 200
+    time_target_minutes: 10
+    skills_tested: [typescript, validation, error-handling]
+
+  - id: 4
+    title: QKV Attention Split
+    brief: >
+      This is the bug Acme ML reported. PyTorch stores Q, K, V attention weights
+      as a single concatenated tensor (attn.qkv.weight with shape [3*hidden, hidden]).
+      Our format needs three separate tensors (attn.q.weight, attn.k.weight,
+      attn.v.weight, each [hidden, hidden]). Implement splitQKV() in src/split-qkv.ts.
+    test_file: tests/mission-4.test.ts
+    points: 300
+    time_target_minutes: 12
+    skills_tested: [debugging, typescript, data-modeling]
+    hint: Don't forget the bias tensors too
+
+  - id: 5
+    title: Batch Conversion CLI
+    brief: >
+      Wire up src/cli.ts as a batch converter. Accept a directory path, find all
+      .json checkpoint files, convert each, write output as <name>.tb.json.
+      Some files may be corrupt — handle errors gracefully (skip and report).
+    test_file: tests/mission-5.test.ts
+    points: 200
+    time_target_minutes: 10
+    skills_tested: [file-io, error-handling, typescript]
+
+  - id: 6
+    title: Streaming Large Models
+    brief: >
+      Large models (10GB+) can't fit in memory. Refactor the converter to stream
+      tensor data: read one layer at a time from a NDJSON manifest, convert it,
+      write it, release the reference. Tests verify memory stays under threshold.
+    test_file: tests/mission-6.test.ts
+    points: 350
+    time_target_minutes: 15
+    skills_tested: [performance, async-programming, refactoring]

@@ -1,0 +1,11 @@
+{
+  "encoder.layer.0.attn.qkv.weight": { "shape": [2304, 768], "dtype": "float32" },
+  "encoder.layer.0.attn.qkv.bias": { "shape": [2304], "dtype": "float32" },
+  "encoder.layer.0.attn.output.Linear.weight": { "shape": [768, 768], "dtype": "float32" },
+  "encoder.layer.0.attn.output.Linear.bias": { "shape": [768], "dtype": "float32" },
+  "encoder.layer.0.Linear.weight": { "shape": [3072, 768], "dtype": "float32" },
+  "encoder.layer.0.Linear.bias": { "shape": [3072], "dtype": "float32" },
+  "encoder.layer.0.layernorm.weight": { "shape": [768], "dtype": "float32" },
+  "encoder.layer.0.layernorm.bias": { "shape": [768], "dtype": "float32" },
+  "Embedding.weight": { "shape": [30522, 768], "dtype": "float32" }
+}

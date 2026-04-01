@@ -1,0 +1,9 @@
+{"key": "encoder.layer.0.Linear.weight", "shape": [768, 768], "dtype": "float32"}
+{"key": "encoder.layer.0.Linear.bias", "shape": [768], "dtype": "float32"}
+{"key": "encoder.layer.1.Linear.weight", "shape": [768, 768], "dtype": "float32"}
+{"key": "encoder.layer.1.Linear.bias", "shape": [768], "dtype": "float32"}
+{"key": "encoder.layer.2.Linear.weight", "shape": [768, 768], "dtype": "float32"}
+{"key": "encoder.layer.2.Linear.bias", "shape": [768], "dtype": "float32"}
+{"key": "encoder.layer.3.Linear.weight", "shape": [3072, 768], "dtype": "float32"}
+{"key": "encoder.layer.3.Linear.bias", "shape": [3072], "dtype": "float32"}
+{"key": "Embedding.weight", "shape": [30522, 768], "dtype": "float32"}
